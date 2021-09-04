@@ -29,7 +29,7 @@
 code: `message[i] & (bit >> 0x80)`
 
 ### Binary Right Shift Operator: 
-##### The left operands value is moved right by the number of bits specified by the right operand
+The left operands value is moved right by the number of bits specified by the right operand
 
 0110 0001 >> bit(0) = 1000 0000;           
 0110 0001 >> bit(1) = 0100 0000;             
@@ -38,7 +38,7 @@ code: `message[i] & (bit >> 0x80)`
 ...
 
 ### Binary AND Operator:
-##### Binary AND Operator copies a bit to the result if it exists in both operands
+Binary AND Operator copies a bit to the result if it exists in both operands
 
 **0**1100001   **&**   **1**0000000   =   send signal   **0**;  
 0**1**100001   **&**   0**1**000000   =   send signal   **1**;  
