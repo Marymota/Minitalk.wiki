@@ -30,9 +30,7 @@ Once the string has been received, the server must display it.
 
 
 
-## Required knowledge
-
-### Functions:
+## Required functions:
 
 * **write** _— write to a file descriptor_
 * **printf** _— format and print data_
