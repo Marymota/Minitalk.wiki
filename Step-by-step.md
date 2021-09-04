@@ -24,22 +24,26 @@
 
 > Hex: 0x80  
 > Decimal: 128  
-> Binary: 1000 0000  
+> Binary: 1000 0000  operation OR
 
 code: `message[i] & (bit >> 0x80)`
 
-Binary operation OR: 
-`0110 0001 >> bit(0) = 1000 0000;           
- 0110 0001 >> bit(1) = 0100 0000;             
- 0110 0001 >> bit(2) = 0010 0000;            
- ...`
+### Binary Right Shift Operator: 
+##### The left operands value is moved right by the number of bits specified by the right operand
 
-Binary operation AND:
+0110 0001 >> bit(0) = 1000 0000;           
+0110 0001 >> bit(1) = 0100 0000;             
+0110 0001 >> bit(2) = 0010 0000;   
+0110 0001 >> bit(3) = 0001 0000;              
+...
 
-**0**1100001   **&**   **1**0000000   =  send  **0**;  
-0**1**100001   **&**   0**1**000000   =  send  **1**;  
-01**1**00001   **&**   00**1**00000   =  send  **1**;  
-011**0**0001   **&**   000**1**0000   =  send  **0**;  
+### Binary AND Operator:
+##### Binary AND Operator copies a bit to the result if it exists in both operands
+
+**0**1100001   **&**   **1**0000000   =   send signal   **0**;  
+0**1**100001   **&**   0**1**000000   =   send signal   **1**;  
+01**1**00001   **&**   00**1**00000   =   send signal   **1**;  
+011**0**0001   **&**   000**1**0000   =   send signal   **0**;  
 ...
 
 8. Use kill() to send the corresponding signal to the to the server by using its process ID.
@@ -81,7 +85,7 @@ server)is sent after the message is print by the server;
 
 others:
 stack_overflow: "Get PID of the signal sender in C [closed]"
-
+tutorialspoint.com/cprogramming/c_bitwise_operators.htm
 
 ***
 
@@ -100,5 +104,4 @@ stack_overflow: "Get PID of the signal sender in C [closed]"
 * Changed from signal() to sigaction() to be able to easely get the client PID
 ->	The siginfo_t contains a variety of data including "si_pid": Process ID of sending process;
 	that we can use to send signals to the client to confirm reception (Bonus)
-
 
