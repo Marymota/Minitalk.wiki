@@ -1,26 +1,52 @@
-## SERVER SETUP  
+# Setup
+
+## Server
 1. Create a pid_t variable to store the 'pid' number;
 2. Use getpid() to get the process ID;
 3. Print the PID so that it can be used when running client: ./client [PID] [string]
 
-## CLIENT SETUP
+## Client
 4. Execute client: ./client [pid] ["message"]
 5. EXIT_FAILURE if arguments are not 3 (see #4) 
 6. Convert the PID to integer
 
-# ASCII TO BINARY CONVERSION
-7. Iterate through the message one character at a time. For each character is necessary to send 8 bits (1s and 0s) SIGURS1 will send 1's and SIGUSR2 will send 0's
- 				-> Letter: 'a' = ASCII: 097 = Binary: 0110 0001
- 				-> Hex: 0x80 = Decimal: 128 = Binary: 1000 0000
- 				-> 1000 0000 >> bit(0) = 1000 0000;
- 				-> 1000 0000 >> bit(1) = 0100 0000;
- 				-> 1000 0000 >> bit(2) = 0010 0000; ...
- 				-> 1 & 1 = 1; 1 & 0 = 0; 
+
+# Message
+
+## ASCII to binary conversion
+
+7. Iterate through the message one character at a time and each character is necessary to send 8 bits (1's and 0's). 
+   In my case, SIGUS1R was defined to send 1's and SIGUSR2 was defined to send 0's.
+
+> Letter: 'a'  
+> ASCII: 097  
+> Binary: 0110 0001  
+
+> Hex: 0x80  
+> Decimal: 128  
+> Binary: 1000 0000  
+
+code: `message[i] & (bit >> 0x80)`
+
+Binary operation OR: 
+`0110 0001 >> bit(0) = 1000 0000;           
+ 0110 0001 >> bit(1) = 0100 0000;             
+ 0110 0001 >> bit(2) = 0010 0000;            
+ ...`
+
+Binary operation AND:
+
+**0**1100001   **&**   **1**0000000   =  send  **0**;  
+0**1**100001   **&**   0**1**000000   =  send  **1**;  
+01**1**00001   **&**   00**1**00000   =  send  **1**;  
+011**0**0001   **&**   000**1**0000   =  send  **0**;  
+...
+
 8. Use kill() to send the corresponding signal to the to the server by using its process ID.
 9. Use usleep() to suspend execution for microseconds intervals so that signals are not lost.
 10. When message[i] has no character in it the program is stopped
 
-# BINARY TO ASCII CONVERSION
+## Binary to ASCII conversion
 11. The variables used in signal_handler() need to be "static" so that they will preserve
 their value when the new bit (signal) arrives.
 The values are reset after we have completes 8 bits that we will the print.
