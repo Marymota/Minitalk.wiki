@@ -1,4 +1,4 @@
-# **MINITALK**
+# **Tutorial**
 
 ## SERVER SETUP  
 1. Create a pid_t variable to store the 'pid' number;
