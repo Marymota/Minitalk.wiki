@@ -1,15 +1,56 @@
 # Setup
 
 ## Server
-1. Create a pid_t variable to store the 'pid' number;
-2. Use getpid() to get the process ID;
-3. Print the PID so that it can be used when running client: ./client [PID] [string]
+
+### Signal Handler
+1. Declare the **sigaction **structure
+   1. _The sturcture **sigaction** is used to describe an action to be taken. Defined in the <signal.h> header._ 
+   1. _**sa_flags** specifies a set of flags which modify the behavior of the signal._    
+   1. The **SA_SIGINFO** flag is specified in `sig.sa_flags = SA_SIGINFO;`.  
+   1. **Signal handler** - _Function which is called by the target environment when the corresponding signal occurs._ 
+The siginfo_t data type is a structure with a variety of fields. The one we will be calling inside the signal handler is the **si_pid**: _Sending process ID (Client process ID)._ 
+
+
+### Display PID
+1. Create a **pid_t** variable to store the process ID number;  
+   1. **PID** - _Process ID_  
+   1. **pid_t data type** - _Signed integer type which is capable of representing a process ID._   
+1. Get the server PID;
+   1. **getpid()** - _Returns the process ID of the current process._
+1. Print the PID so that it can be used when running client: ./client [PID] [string]
+
+> int main(void) {   
+> > struct sigaction sig;    
+> > pid_t pid;      
+> >     
+> > sig.sa_flags = SA_SIGINFO;   
+> > sig.sa_sigaction = signal_handler;    
+> > sigaction(SIGUSR1, &sig, NULL);    
+> > sigaction(SIGUSR1, &sig, NULL);
+> >   
+> > pid = getpid();   
+> > printf("PID: %d\n", pid);  
+> >     
+> > while (1)   
+> > > pause(); }     
 
 ## Client
-4. Execute client: ./client [pid] ["message"]
-5. EXIT_FAILURE if arguments are not 3 (see #4) 
-6. Convert the PID to integer
+4. Execute client: `./client [pid] ["message"]`
+4. EXIT_FAILURE if arguments are not 3 or if the ID argument is not all numeric 
+4. Create signal receptors to receive the confirmation signals from the server (bonus)
+4. Convert the PID from argv[1](string) to integer
 
+> int main(int argc, char *argv[]) {   
+> > int pid;   
+> >       
+> > if (argc != 3 || !ft_str_isallnum(argv[1])) {   
+> > > exit(EXIT_FAILURE); }   
+   
+> signal(SIGUSR1, handler);   
+> signal(SIGUSR2, handler);   
+>    
+> pid = ft_atoi(argv[1]);   
+> send_message(argv[2], pid); }    
 
 # Message
 
@@ -89,7 +130,7 @@ The program as it is supports Unicode characters since it prints the end message
 others:
 stack_overflow: "Get PID of the signal sender in C [closed]"
 tutorialspoint.com/cprogramming/c_bitwise_operators.htm
-
+wikipedia.org/wiki/C_signal_handling
 ***
 
 
