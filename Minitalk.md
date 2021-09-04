@@ -7,6 +7,7 @@ The purpose of this project is to code a small data exchange program using UNIX 
 
 
 ## Project:  
+### Mandatory
 
 * Creation of a communication program in the form of a client and server.  
 * The server must be launched first, and after being launched it must display its PID.  
