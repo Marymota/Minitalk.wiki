@@ -78,6 +78,9 @@ two more characters for 'c' and 'null'
 16.1	The "message received" confirmation (SIGUSR2 sent by the
 server)is sent after the message is print by the server;
 
+# support Unicode characters! (Bonus)
+The program as it is supports Unicode characters since it prints the end message instead of groups of eight characters.
+
 ### RESOURCES:
 * github.com/mlanca-c/Minitalk
 * bing.tistory.com/5
