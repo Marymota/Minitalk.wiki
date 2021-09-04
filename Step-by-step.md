@@ -60,14 +60,14 @@ The values are reset after we have completes 8 bits that we will the print.
 12.3	Using | (OR) to SIGUSR1 and ^ (exclusive OR) for SIGUSR2
 12.4	we can convert the bits into characters again (including Unicode characters);
 
-# SIGNAL AND MESSAGE CONFIRMATION (BONUS)
+# Server -> Client confirmation. (Bonus)
 13 When client receives a SIGUSR1 signal sends "message sent"
 13.1	The "flag" in signal_handler blocks other signal
 confirmations after the first;
 Since the server send a confirmation signal every time
 it receives a signal...
 
-# CREATE MESSAGE 
+# Create message
 14 When 8 bits have been received if 'c' is a character it is added to the "message" string
 14.1	We allocate memory for a two characters string: 
 the one received and the null character
