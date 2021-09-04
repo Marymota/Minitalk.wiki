@@ -1,9 +1,13 @@
-## Summary: 
+
+
+## Summary:  
 The purpose of this project is to code a small data exchange program using UNIX signals.  
   This project is part of the [42 school Lisbon](https://www.42lisboa.com/) curriculum.  
 
 
-## Project:
+
+## Project:  
+
 * Creation of a communication program in the form of a client and server.  
 * The server must be launched first, and after being launched it must display its PID.  
 * The client will take as parameters:  
@@ -16,12 +20,19 @@ Once the string has been received, the server must display it.
 * The server should be able to receive strings from several clients in a row, without needing to be restarted.  
 * Only the two signals SIGUSR1 and SIGUSR2 can be used   
 
+
+
 ### Bonus
+
 * The server confirms every signal received by sending a signal to the client.
 * Support Unicode characters!
 
+
+
 ## Required knowledge
+
 ### Functions:
+
 * **write** _— write to a file descriptor_
 * **printf** _— format and print data_
 * **signal** _— overview of signals_
