@@ -1,5 +1,3 @@
-# Minitalk
-
 ## Summary: 
 The purpose of this project is to code a small data exchange program using UNIX signals.  
   This project is part of the [42 school Lisbon](https://www.42lisboa.com/) curriculum.  
