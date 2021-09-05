@@ -19,6 +19,7 @@ The siginfo_t data type is a structure with a variety of fields. The one we will
    1. **getpid()** - _Returns the process ID of the current process._
 1. Print the PID so that it can be used when running client: ./client [PID] [string]
 
+### Code   
 > int main(void) {   
 > > struct sigaction sig;    
 > > pid_t pid;      
@@ -36,10 +37,13 @@ The siginfo_t data type is a structure with a variety of fields. The one we will
 
 ## Client
 5. Execute client: `./client [pid] ["message"]`
-1. EXIT_FAILURE if arguments are not 3 or if the ID argument is not all numeric 
+1. EXIT_FAILURE if arguments are not 3 or if the ID argument is not all numeric  
+
+### Signals   
 1. Create signal receptors to receive the confirmation signals from the server (bonus)
 1. Convert the PID from argv[1](string) to integer
 
+### Code   
 > int main(int argc, char *argv[]) {   
 > > int pid;   
 > >       
@@ -109,7 +113,7 @@ The values are reset after we have completes 8 bits that we will the print.
 
 # Server -> Client confirmation. (Bonus)    
 13. When client receives a SIGUSR1 signal sends "message sent"      
-   1. The "flag" in signal_handler blocks other signal confirmations after the first; Since the server send a confirmation signal every time it receives a signal...     
+   1. The "flag" in signal_handler blocks other signal confirmations after the first; Since the server send a confirmation signal every time it receives a signal...  If we keep the client running indefinitely `while(1) { pause() }` the message will be displayed each time a bit is sent     
 
 # Create message
 14. When 8 bits have been received if 'c' is a character it is added to the "message" string   
@@ -118,8 +122,7 @@ The values are reset after we have completes 8 bits that we will the print.
 two more characters for 'c' and 'null'    
 1. When 'c' is not a character and 8 bits have been received the message string is printed;   
 1. When client receives a SIGUSR2 signal send "Message received"     
-    1.	The "message received" confirmation (SIGUSR2 sent by the
-server)is sent after the message is print by the server;    
+    1.	The "message received" confirmation (SIGUSR2 sent by the server) is sent after the message is print by the server;    
 
 # support Unicode characters! (Bonus)    
 The program as it is supports Unicode characters since it prints the end message instead of groups of eight characters.
