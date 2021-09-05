@@ -20,21 +20,24 @@ The siginfo_t data type is a structure with a variety of fields. The one we will
 1. Print the PID so that it can be used when running client: ./client [PID] [string]
 
 ### Code   
-> int main(void) {   
-> > struct sigaction sig;    
-> > pid_t pid;      
-> >     
-> > sig.sa_flags = SA_SIGINFO;   
-> > sig.sa_sigaction = signal_handler;    
-> > sigaction(SIGUSR1, &sig, NULL);    
-> > sigaction(SIGUSR1, &sig, NULL);
-> >   
-> > pid = getpid();   
-> > printf("PID: %d\n", pid);  
-> >     
-> > while (1)   
-> > > pause(); }     
-
+``` C
+int main(void) 
+{   
+struct sigaction sig;    
+pid_t pid;      
+    
+sig.sa_flags = SA_SIGINFO;   
+sig.sa_sigaction = signal_handler;    
+sigaction(SIGUSR1, &sig, NULL);    
+sigaction(SIGUSR1, &sig, NULL);
+   
+pid = getpid();   
+printf("PID: %d\n", pid);  
+     
+while (1)   
+   pause(); 
+}     
+```
 ## Client
 5. Execute client: `./client [pid] ["message"]`
 1. EXIT_FAILURE if arguments are not 3 or if the ID argument is not all numeric  
