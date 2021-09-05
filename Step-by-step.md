@@ -23,19 +23,19 @@ The siginfo_t data type is a structure with a variety of fields. The one we will
 ``` C
 int main(void) 
 {   
-struct sigaction sig;    
-pid_t pid;      
+  struct sigaction sig;    
+  pid_t pid;      
     
-sig.sa_flags = SA_SIGINFO;   
-sig.sa_sigaction = signal_handler;    
-sigaction(SIGUSR1, &sig, NULL);    
-sigaction(SIGUSR1, &sig, NULL);
+  sig.sa_flags = SA_SIGINFO;   
+  sig.sa_sigaction = signal_handler;    
+  sigaction(SIGUSR1, &sig, NULL);    
+  sigaction(SIGUSR1, &sig, NULL);
    
-pid = getpid();   
-printf("PID: %d\n", pid);  
+  pid = getpid();   
+  printf("PID: %d\n", pid);  
      
-while (1)   
-   pause(); 
+  while (1)   
+    pause(); 
 }     
 ```
 ## Client
@@ -46,19 +46,22 @@ while (1)
 1. Create signal receptors to receive the confirmation signals from the server (bonus)
 1. Convert the PID from argv[1](string) to integer
 
-### Code   
-> int main(int argc, char *argv[]) {   
-> > int pid;   
-> >       
-> > if (argc != 3 || !ft_str_isallnum(argv[1])) {   
-> > > exit(EXIT_FAILURE); }   
+### Code    
+``` C
+int main(int argc, char *argv[]) 
+{   
+  int pid;   
+       
+  if (argc != 3 || !ft_str_isallnum(argv[1])) {   
+     exit(EXIT_FAILURE); }   
    
-> signal(SIGUSR1, handler);   
-> signal(SIGUSR2, handler);   
->    
-> pid = ft_atoi(argv[1]);   
-> send_message(argv[2], pid); }    
-
+  signal(SIGUSR1, handler);   
+  signal(SIGUSR2, handler);   
+     
+  pid = ft_atoi(argv[1]);   
+  send_message(argv[2], pid); 
+}    
+```
 # Message
 
 ## ASCII to binary conversion
